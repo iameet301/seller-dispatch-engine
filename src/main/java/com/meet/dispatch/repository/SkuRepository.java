@@ -22,4 +22,12 @@ public interface SkuRepository extends JpaRepository<Sku, Long> {
 
     @Query("SELECT s FROM Sku s WHERE s.seller.id = :sellerId AND s.active = true AND s.currentStock <= s.lowStockThreshold ORDER BY s.currentStock ASC")
     List<Sku> findLowStockSkus(@Param("sellerId") Long sellerId);
+    
+    @Query("SELECT s FROM Sku s WHERE s.seller.id = :sellerId AND s.active = true AND s.currentStock <= s.lowStockThreshold ORDER BY s.currentStock ASC")
+    Page<Sku> findLowStockSkus(@Param("sellerId") Long sellerId, Pageable pageable);
+
+    long countBySellerIdAndActiveTrue(Long sellerId);
+
+    @Query("SELECT COUNT(s) FROM Sku s WHERE s.seller.id = :sellerId AND s.active = true AND s.currentStock <= s.lowStockThreshold")
+    long countLowStockSkus(@Param("sellerId") Long sellerId);
 }

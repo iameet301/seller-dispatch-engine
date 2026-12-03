@@ -1,10 +1,12 @@
 package com.meet.dispatch.controller;
 
+import com.meet.dispatch.dto.BatchPickListResponse;
 import com.meet.dispatch.dto.BatchSummaryResponse;
 import com.meet.dispatch.dto.BatchUploadResponse;
 import com.meet.dispatch.entity.UploadBatch;
 import com.meet.dispatch.security.SellerPrincipal;
 import com.meet.dispatch.service.BatchDispatchService;
+import com.meet.dispatch.service.InventoryOperationsService;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -22,9 +24,13 @@ import org.springframework.web.multipart.MultipartFile;
 public class BatchController {
 
     private final BatchDispatchService batchDispatchService;
+    private final InventoryOperationsService inventoryOperationsService;
 
-    public BatchController(BatchDispatchService batchDispatchService) {
+    public BatchController(
+            BatchDispatchService batchDispatchService,
+            InventoryOperationsService inventoryOperationsService) {
         this.batchDispatchService = batchDispatchService;
+        this.inventoryOperationsService = inventoryOperationsService;
     }
 
     @PostMapping(value = "/upload", consumes = "multipart/form-data")
@@ -54,5 +60,13 @@ public class BatchController {
             @PathVariable Long id) {
 
         return ResponseEntity.ok(batchDispatchService.getBatch(principal.getSellerId(), id));
+    }
+
+    @GetMapping("/{id}/pick-list")
+    public ResponseEntity<BatchPickListResponse> getPickList(
+            @AuthenticationPrincipal SellerPrincipal principal,
+            @PathVariable Long id) {
+
+        return ResponseEntity.ok(inventoryOperationsService.getBatchPickList(principal.getSellerId(), id));
     }
 }
