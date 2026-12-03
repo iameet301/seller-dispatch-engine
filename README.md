@@ -1,5 +1,5 @@
 # Seller Dispatch Engine
-
+> **Frontend Repository:** [seller-dispatch-ui](https://github.com/iameet301/seller-dispatch-ui) (React + Vite)
 A Spring Boot backend engine built for Indian e-commerce sellers (Meesho & Flipkart) that turns multi-page shipping label PDFs into automated inventory deductions, an append-only audit ledger, and ready-to-pack pick-lists.
 
 ## The Problem It Solves
@@ -34,4 +34,4 @@ Services (AuthService, SkuService, BatchDispatchService, InventoryOperationsServ
         │                                    ├── MeeshoLabelParser
         │                                    └── FlipkartLabelParser
         ▼
-Spring Data JPA Repositories ──► MySQL 8.0 (sellers, skus, upload_batches, stock_ledger)
+Spring Data JPA Repositories ──► MySQL 8.0 (sellers, skus, upload_batches, stock_ledger)> **Frontend Repository:** [seller-dispatch-ui](https://github.com/iameet301/seller-dispatch-ui) (React + Vite)
