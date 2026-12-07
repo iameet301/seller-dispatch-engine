@@ -2,7 +2,9 @@ package com.meet.dispatch.entity;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
-
+import jakarta.persistence.Basic;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Lob;
 @Entity
 @Table(
     name = "upload_batches",
@@ -69,6 +71,18 @@ public class UploadBatch {
         if (this.uploadedAt == null) {
             this.uploadedAt = LocalDateTime.now();
         }
+    }
+    @Lob
+    @Basic(fetch = FetchType.LAZY)
+    @Column(name = "pdf_data", columnDefinition = "LONGBLOB")
+    private byte[] pdfData;
+
+    public byte[] getPdfData() {
+        return pdfData;
+    }
+
+    public void setPdfData(byte[] pdfData) {
+        this.pdfData = pdfData;
     }
 
     public Long getId() {

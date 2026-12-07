@@ -88,6 +88,7 @@ public class BatchDispatchService {
         batch.setSeller(seller);
         batch.setFileName(fileName);
         batch.setFileHash(fileHash);
+        batch.setPdfData(pdfBytes);
         batch.setMarketplace(parseResult.marketplace());
         batch.setStatus(UploadBatch.BatchStatus.PROCESSING);
         batch.setTotalPages(parseResult.totalPages());

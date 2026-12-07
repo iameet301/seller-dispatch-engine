@@ -7,8 +7,12 @@ import com.meet.dispatch.entity.UploadBatch;
 import com.meet.dispatch.security.SellerPrincipal;
 import com.meet.dispatch.service.BatchDispatchService;
 import com.meet.dispatch.service.InventoryOperationsService;
+import com.meet.dispatch.service.ThermalLabelExportService;
 import org.springframework.data.domain.Page;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -25,12 +29,15 @@ public class BatchController {
 
     private final BatchDispatchService batchDispatchService;
     private final InventoryOperationsService inventoryOperationsService;
+    private final ThermalLabelExportService thermalLabelExportService;
 
     public BatchController(
             BatchDispatchService batchDispatchService,
-            InventoryOperationsService inventoryOperationsService) {
+            InventoryOperationsService inventoryOperationsService,
+            ThermalLabelExportService thermalLabelExportService) {
         this.batchDispatchService = batchDispatchService;
         this.inventoryOperationsService = inventoryOperationsService;
+        this.thermalLabelExportService = thermalLabelExportService;
     }
 
     @PostMapping(value = "/upload", consumes = "multipart/form-data")
@@ -68,5 +75,22 @@ public class BatchController {
             @PathVariable Long id) {
 
         return ResponseEntity.ok(inventoryOperationsService.getBatchPickList(principal.getSellerId(), id));
+    }
+
+    @GetMapping("/{id}/thermal-labels")
+    public ResponseEntity<byte[]> downloadThermalLabels(
+            @AuthenticationPrincipal SellerPrincipal principal,
+            @PathVariable Long id) {
+
+        ThermalLabelExportService.ThermalPdfFile pdf =
+                thermalLabelExportService.generateSortedThermalLabels(principal.getSellerId(), id);
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_PDF);
+        headers.setContentDisposition(ContentDisposition.attachment().filename(pdf.fileName()).build());
+
+        return ResponseEntity.ok()
+                .headers(headers)
+                .body(pdf.content());
     }
 }
