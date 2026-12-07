@@ -99,13 +99,22 @@ public class BatchDispatchService {
         Set<String> lowStockAlertSet = new LinkedHashSet<>();
         Map<String, Optional<Sku>> skuCache = new HashMap<>();
 
+        // Acquire PESSIMISTIC_WRITE locks in deterministic alphabetical order to prevent deadlocks
+        List<String> sortedUniqueSkuCodes = parseResult.orders().stream()
+                .map(ParsedOrderLine::skuCode)
+                .filter(code -> code != null && !code.isBlank())
+                .distinct()
+                .sorted(String.CASE_INSENSITIVE_ORDER)
+                .toList();
+
+        for (String code : sortedUniqueSkuCodes) {
+            skuCache.put(code, skuRepository.findBySellerIdAndSkuCodeAndActiveTrueForUpdate(sellerId, code));
+        }
+
         int totalUnitsDeducted = 0;
 
         for (ParsedOrderLine line : parseResult.orders()) {
-            Optional<Sku> skuOpt = skuCache.computeIfAbsent(
-                    line.skuCode(),
-                    code -> skuRepository.findBySellerIdAndSkuCode(sellerId, code)
-            );
+            Optional<Sku> skuOpt = skuCache.getOrDefault(line.skuCode(), Optional.empty());
 
             if (skuOpt.isEmpty() || !Boolean.TRUE.equals(skuOpt.get().getActive())) {
                 issues.add("Page " + line.pageNumber() + " (Order " + line.orderId()

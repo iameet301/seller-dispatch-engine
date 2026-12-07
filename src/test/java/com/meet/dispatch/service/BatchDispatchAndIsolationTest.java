@@ -97,7 +97,7 @@ class BatchDispatchAndIsolationTest {
         when(sellerRepository.findById(1L)).thenReturn(Optional.of(seller));
         when(pdfLabelExtractionService.extract(any(), any())).thenReturn(parsed);
         when(uploadBatchRepository.save(any(UploadBatch.class))).thenAnswer(inv -> inv.getArgument(0));
-        when(skuRepository.findBySellerIdAndSkuCode(1L, "BLUE-BAG-S")).thenReturn(Optional.of(sku));
+        when(skuRepository.findBySellerIdAndSkuCodeAndActiveTrueForUpdate(1L, "BLUE-BAG-S")).thenReturn(Optional.of(sku));
 
         BatchUploadResponse response = batchDispatchService.uploadAndProcessBatch(1L, file, null);
 
@@ -138,7 +138,7 @@ class BatchDispatchAndIsolationTest {
         when(sellerRepository.findById(1L)).thenReturn(Optional.of(seller));
         when(pdfLabelExtractionService.extract(any(), any())).thenReturn(parsed);
         when(uploadBatchRepository.save(any(UploadBatch.class))).thenAnswer(inv -> inv.getArgument(0));
-        when(skuRepository.findBySellerIdAndSkuCode(1L, "BLK-WATCH-01")).thenReturn(Optional.of(sku));
+        when(skuRepository.findBySellerIdAndSkuCodeAndActiveTrueForUpdate(1L, "BLK-WATCH-01")).thenReturn(Optional.of(sku));
 
         BatchUploadResponse response = batchDispatchService.uploadAndProcessBatch(1L, file, null);
 

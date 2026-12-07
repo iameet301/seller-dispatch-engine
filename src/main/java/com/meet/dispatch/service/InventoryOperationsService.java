@@ -159,9 +159,8 @@ public class InventoryOperationsService {
             StockLedger.MovementType movementType,
             String note) {
 
-        Sku sku = skuRepository.findByIdAndSellerId(skuId, sellerId)
-                .filter(s -> Boolean.TRUE.equals(s.getActive()))
-                .orElseThrow(() -> new ResourceNotFoundException("Active SKU not found with id: " + skuId));
+    		Sku sku = skuRepository.findByIdAndSellerIdAndActiveTrueForUpdate(skuId, sellerId)
+    	        .orElseThrow(() -> new ResourceNotFoundException("Active SKU not found with id: " + skuId));
 
         Seller seller = sellerRepository.findById(sellerId)
                 .orElseThrow(() -> new ResourceNotFoundException("Seller not found"));
