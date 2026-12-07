@@ -25,7 +25,11 @@ import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-
+import com.meet.dispatch.dto.DailyDispatchStat;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.HashMap;
 @Service
 public class InventoryOperationsService {
 
@@ -142,16 +146,34 @@ public class InventoryOperationsService {
                 ))
                 .toList();
 
+        LocalDate today = LocalDate.now();
+        LocalDateTime sevenDaysAgo = today.minusDays(6).atStartOfDay();
+
+        Map<String, long[]> trendByDate = new HashMap<>();
+        for (Object[] row : stockLedgerRepository.getDailyDispatchTrend(sellerId, sevenDaysAgo)) {
+            String dateKey = String.valueOf(row[0]);
+            long units = ((Number) row[1]).longValue();
+            long orders = ((Number) row[2]).longValue();
+            trendByDate.put(dateKey, new long[]{units, orders});
+        }
+
+        List<DailyDispatchStat> dailyTrend = new ArrayList<>();
+        for (int i = 6; i >= 0; i--) {
+            String dateKey = today.minusDays(i).toString();
+            long[] stats = trendByDate.getOrDefault(dateKey, new long[]{0L, 0L});
+            dailyTrend.add(new DailyDispatchStat(dateKey, stats[0], stats[1]));
+        }
+
         return new SellerAnalyticsResponse(
                 activeSkus,
                 lowStockSkus,
                 totalBatches,
                 totalOrders,
                 totalUnits,
-                breakdown
+                breakdown,
+                dailyTrend
         );
     }
-
     private StockLedgerResponse creditStock(
             Long sellerId,
             Long skuId,
