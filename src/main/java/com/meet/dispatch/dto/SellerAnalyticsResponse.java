@@ -3,9 +3,9 @@ package com.meet.dispatch.dto;
 import java.util.List;
 
 public record SellerAnalyticsResponse(
-        long activeSkus,
-        long lowStockSkus,
-        long totalBatches,
+        long activeSkuCount,
+        long lowStockSkuCount,
+        long totalBatchesUploaded,
         long totalOrdersParsed,
         long totalUnitsDeducted,
         List<MarketplaceStats> marketplaceBreakdown,
