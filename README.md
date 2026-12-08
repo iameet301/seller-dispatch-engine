@@ -53,6 +53,12 @@ A multi-tenant warehouse inventory and shipping-label dispatch backend built wit
 
 ---
 
+## Live Demo
+
+https://github.com/user-attachments/assets/8abf6c01-3869-4427-b794-512edbf3b2cb
+
+---
+
 ## Screenshots
 
 <table>
@@ -90,7 +96,7 @@ A multi-tenant warehouse inventory and shipping-label dispatch backend built wit
 | `GET` | `/api/batches/{id}/pick-list` | JWT | Aggregated SKU quantities to pack for a batch |
 | `GET` | `/api/batches/{id}/thermal-labels` | JWT | Stream cropped 4×6, SKU-sorted thermal label PDF |
 
-Interactive Swagger UI is available at `http://localhost:8080/swagger-ui.html` when running locally.
+Interactive Swagger UI is available at `http://localhost:8080/swagger-ui.html` when running locally, and exported API specifications are included under `/docs`.
 
 ---
 
@@ -110,7 +116,7 @@ spring.datasource.username=root
 spring.datasource.password=YOUR_MYSQL_PASSWORD
 ```
 
-### 2. Run the Full Test Suite (11 Tests Including Concurrency Stress Test)
+### 2. Run the Full Test Suite (14 Integration Tests: Concurrency, Isolation & SHA-256 Guard)
 ```bash
 git clone [https://github.com/iameet301/seller-dispatch-engine.git](https://github.com/iameet301/seller-dispatch-engine.git)
 cd seller-dispatch-engine
