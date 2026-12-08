@@ -55,17 +55,24 @@ A multi-tenant warehouse inventory and shipping-label dispatch backend built wit
 
 ## Screenshots
 
-| Dashboard & 7-Day Analytics | Batch Upload & 4×6 Thermal Export |
-| :---: | :---: |
-| ![Dashboard](docs/screensho<img width="1920" height="1020" alt="batch-upload png" src="https://github.com/user-attachments/assets/64aacf6e-a7b8-4263-bac9-eb7a85000272" />
-<img width="1920" height="1020" alt="swagger-ui png" src="https://github.com/user-attachments/assets/dd3aea02-a264-4a2c-a4c7-22cab39096d8" />
-<img width="1920" height="1020" alt="pick-list png" src="https://github.com/user-attachments/assets/51be8b7b-a522-4ec9-a796-a6ac5a903092" />
-<img width="1920" height="1020" alt="dashboard png" src="https://github.com/user-attachments/assets/571e931a-a848-4646-9647-1a7e997ec88f" />
-ts/dashboard.png) | ![Batch Upload](docs/screenshots/batch-upload.png) |
-
-| Inventory / Pick-List View | OpenAPI Swagger UI |
-| :---: | :---: |
-| ![Pick List](docs/screenshots/pick-list.png) | ![Swagger UI](C:/Users/Meet/eclipse-workspace/seller-dispatch-engine/docs/screenshots/swagger-ui.png) |
+<table>
+  <tr>
+    <th width="50%">Dashboard &amp; 7-Day Analytics</th>
+    <th width="50%">Batch Upload &amp; 4×6 Thermal Export</th>
+  </tr>
+  <tr>
+    <td><img src="https://github.com/user-attachments/assets/571e931a-a848-4646-9647-1a7e997ec88f" alt="Dashboard and 7-Day Analytics" width="100%" /></td>
+    <td><img src="https://github.com/user-attachments/assets/64aacf6e-a7b8-4263-bac9-eb7a85000272" alt="Batch Upload and 4x6 Thermal Export" width="100%" /></td>
+  </tr>
+  <tr>
+    <th>Inventory / Pick-List View</th>
+    <th>OpenAPI Swagger UI</th>
+  </tr>
+  <tr>
+    <td><img src="https://github.com/user-attachments/assets/51be8b7b-a522-4ec9-a796-a6ac5a903092" alt="Inventory and Pick-List View" width="100%" /></td>
+    <td><img src="https://github.com/user-attachments/assets/dd3aea02-a264-4a2c-a4c7-22cab39096d8" alt="OpenAPI Swagger UI" width="100%" /></td>
+  </tr>
+</table>
 
 ---
 
@@ -105,7 +112,7 @@ spring.datasource.password=YOUR_MYSQL_PASSWORD
 
 ### 2. Run the Full Test Suite (11 Tests Including Concurrency Stress Test)
 ```bash
-git clone https://github.com/iameet301/seller-dispatch-engine.git
+git clone [https://github.com/iameet301/seller-dispatch-engine.git](https://github.com/iameet301/seller-dispatch-engine.git)
 cd seller-dispatch-engine
 ./mvnw test
 ```
