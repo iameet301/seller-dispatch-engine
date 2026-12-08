@@ -57,7 +57,11 @@ A multi-tenant warehouse inventory and shipping-label dispatch backend built wit
 
 | Dashboard & 7-Day Analytics | Batch Upload & 4×6 Thermal Export |
 | :---: | :---: |
-| ![Dashboard](docs/screenshots/dashboard.png) | ![Batch Upload](docs/screenshots/batch-upload.png) |
+| ![Dashboard](docs/screensho<img width="1920" height="1020" alt="batch-upload png" src="https://github.com/user-attachments/assets/64aacf6e-a7b8-4263-bac9-eb7a85000272" />
+<img width="1920" height="1020" alt="swagger-ui png" src="https://github.com/user-attachments/assets/dd3aea02-a264-4a2c-a4c7-22cab39096d8" />
+<img width="1920" height="1020" alt="pick-list png" src="https://github.com/user-attachments/assets/51be8b7b-a522-4ec9-a796-a6ac5a903092" />
+<img width="1920" height="1020" alt="dashboard png" src="https://github.com/user-attachments/assets/571e931a-a848-4646-9647-1a7e997ec88f" />
+ts/dashboard.png) | ![Batch Upload](docs/screenshots/batch-upload.png) |
 
 | Inventory / Pick-List View | OpenAPI Swagger UI |
 | :---: | :---: |
