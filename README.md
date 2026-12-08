@@ -65,7 +65,7 @@ ts/dashboard.png) | ![Batch Upload](docs/screenshots/batch-upload.png) |
 
 | Inventory / Pick-List View | OpenAPI Swagger UI |
 | :---: | :---: |
-| ![Pick List](docs/screenshots/pick-list.png) | ![Swagger UI](docs/screenshots/swagger-ui.png) |
+| ![Pick List](docs/screenshots/pick-list.png) | ![Swagger UI](C:/Users/Meet/eclipse-workspace/seller-dispatch-engine/docs/screenshots/swagger-ui.png) |
 
 ---
 
